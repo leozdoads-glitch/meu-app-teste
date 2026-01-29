@@ -1,0 +1,8 @@
+{
+  "name": "Nocturna Club",
+  "description": "Uma plataforma premium de leitura de Dark Romance com descoberta por emoção, leitor fluído e curadoria IA avançada.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

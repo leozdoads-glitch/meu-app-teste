@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nocturna Club - Dark Romance Reading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --border-color: #18181b;
+            --card-bg: rgba(24, 24, 27, 0.3);
+            --header-bg: rgba(10, 10, 10, 0.8);
+        }
+
+        body.light-theme {
+            --bg-color: #f8f8f8;
+            --text-color: #1a1a1a;
+            --border-color: #e5e5e5;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --header-bg: rgba(248, 248, 248, 0.8);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            height: 100dvh;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .bg-zinc-900\/30 { background-color: var(--card-bg) !important; }
+        .bg-\[\#0a0a0a\] { background-color: var(--bg-color) !important; }
+        .bg-\[\#0a0a0a\]\/80 { background-color: var(--header-bg) !important; }
+        .border-zinc-900, .border-zinc-800 { border-color: var(--border-color) !important; }
+        .text-zinc-100 { color: var(--text-color) !important; }
+        .text-zinc-300 { color: var(--text-color) !important; opacity: 0.9; }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes hero-parallax-in {
+            0% { opacity: 0; transform: scale(1.06) translateY(10px); filter: blur(5px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        @keyframes hero-text-slide {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-hero-cinematic {
+            animation: hero-parallax-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-hero-text-premium {
+            animation: hero-text-slide 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+            opacity: 0;
+        }
+
+        /* --- SCROLL REVEAL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay stagger para grids */
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* --- MOBILE PREMIUM SCALE OVERRIDES --- */
+        @media (max-width: 768px) {
+            .mobile-safe-bottom {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+            .mobile-h-screen {
+                height: 100dvh;
+            }
+
+            .mobile-logo {
+                font-size: 1.25rem !important;
+                letter-spacing: 0.15em !important;
+                font-weight: 900 !important;
+            }
+
+            h1 { font-size: 1.85rem !important; line-height: 1.1 !important; }
+            h2 { font-size: 1.4rem !important; line-height: 1.2 !important; }
+            h3 { font-size: 1.1rem !important; }
+
+            .p-4 { padding: 1rem !important; }
+            .p-6 { padding: 1.5rem !important; }
+            .p-10 { padding: 2rem !important; }
+            .mb-10 { margin-bottom: 2rem !important; }
+            .mb-12 { margin-bottom: 2.5rem !important; }
+            
+            .space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem !important; }
+            .space-y-16 > :not([hidden]) ~ :not([hidden]) { margin-top: 3.5rem !important; }
+            .space-y-24 > :not([hidden]) ~ :not([hidden]) { margin-top: 4.5rem !important; }
+
+            .py-4 { padding-top: 0.9rem !important; padding-bottom: 0.9rem !important; }
+            .px-12 { padding-left: 2rem !important; padding-right: 2rem !important; }
+            .rounded-2xl { border-radius: 0.75rem !important; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
